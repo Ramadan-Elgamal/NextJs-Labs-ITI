@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Colors */
+  --color-aloe-10: #c1fbd4;
+  --color-pistachio-10: #d4f9e0;
+  --color-link-cool-1: #9dabad;
+  --color-link-cool-2: #9797a2;
+  --color-link-cool-3: #bdbdca;
+  --color-link-mint: #99b3ad;
+  
+  --color-canvas-night: #000000;
+  --color-canvas-night-elevated: #0a0a0a;
+  --color-surface-elevated-dark: #1e2c31;
+  --color-canvas-light: #ffffff;
+  --color-canvas-cream: #fbfbf5;
+  --color-hairline-light: #e4e4e7;
+  --color-hairline-dark: #1e2c31;
+  
+  --color-shade-30: #d4d4d8;
+  --color-shade-40: #a1a1aa;
+  --color-shade-50: #71717a;
+  --color-shade-60: #52525b;
+  --color-shade-70: #3f3f46;
+  
+  --color-ink: #000000;
+  --color-on-primary: #ffffff;
+  
+  --color-primary: var(--color-ink);
+
+  /* Typography */
+  --font-display: "Helvetica Now Display", "Helvetica", Arial, sans-serif;
+  --font-body: var(--font-inter), Arial, sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Font Sizes */
+  --text-display-xxl: 96px;
+  --text-display-xl: 70px;
+  --text-display-lg: 55px;
+  --text-display-md: 48px;
+  
+  --text-heading-xl: 28px;
+  --text-heading-lg: 24px;
+  --text-heading-md: 20px;
+  --text-heading-sm: 18px;
+  
+  --text-body-lg: 18px;
+  --text-body-md: 16px;
+  --text-body-strong: 16px;
+  
+  --text-caption: 14px;
+  --text-micro: 13px;
+  --text-eyebrow-cap: 12px;
+
+  /* Font Weights */
+  --font-weight-display-thin: 330;
+  --font-weight-body-regular: 420;
+  --font-weight-body-strong: 550;
+
+  /* Spacing */
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+  --spacing-huge: 64px;
+
+  /* Shapes (Border Radius) */
+  --radius-xs: 4px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Elevations (Shadows) */
+  --shadow-level-1: 0 1px 2px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-level-2: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.3), 0 5px 10px rgba(0, 0, 0, 0.2);
+  --shadow-level-3: 0 8px 8px rgba(0, 0, 0, 0.1), 0 4px 4px rgba(0, 0, 0, 0.1), 0 2px 2px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  --shadow-level-4: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+:root {
+  font-feature-settings: "ss03";
+}
+
+body {
+  background-color: var(--color-canvas-light);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+@layer components {
+  .button-primary-pill {
+    @apply bg-primary text-on-primary font-body text-body-md font-body-regular rounded-pill px-xl py-md transition-colors text-center inline-block;
+    line-height: 1.5;
+  }
+  .button-primary-pill:active {
+    @apply bg-shade-70;
+  }
+  
+  .button-outline-on-dark {
+    @apply bg-canvas-night text-on-primary border-2 border-on-primary font-body text-body-md font-body-regular rounded-pill px-xl py-md transition-colors text-center inline-block;
+    line-height: 1.5;
+  }
+  
+  .button-outline-on-light {
+    @apply bg-canvas-light text-ink border border-ink font-body text-body-md font-body-regular rounded-pill px-xl py-md transition-colors text-center inline-block;
+    line-height: 1.5;
+  }
+  
+  .button-aloe-pill {
+    @apply bg-aloe-10 text-ink font-body text-body-md font-body-regular rounded-pill px-xl py-md transition-colors text-center inline-block;
+    line-height: 1.5;
+  }
+  
+  .card-pricing {
+    @apply bg-canvas-light p-xxl rounded-lg border border-hairline-light shadow-level-3 flex flex-col;
+  }
+  
+  .card-pricing-featured {
+    @apply bg-aloe-10 p-xxl rounded-lg border border-transparent shadow-level-3 flex flex-col;
+  }
+  
+  .card-pistachio-band {
+    @apply bg-pistachio-10 text-ink rounded-lg p-xxl;
+  }
+  
+  .text-input {
+    @apply bg-canvas-light text-ink font-body text-body-md font-body-regular px-md py-sm rounded-md border border-hairline-light focus:outline-none focus:ring-1 focus:ring-ink transition-shadow;
+    line-height: 1.5;
+  }
+}
